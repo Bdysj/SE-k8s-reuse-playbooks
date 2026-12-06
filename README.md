@@ -70,6 +70,25 @@ Failed, excluded and retried attempts are included.
 [release-assets.json](reproduction/release-assets.json) lists every archive URL and checksum.
 Thirteen diagnostic copies have cluster credentials removed. Frozen scientific inputs are unchanged.
 
+## Thesis revision audit (v1.0.1)
+
+[Release v1.0.1](https://github.com/Bdysj/SE-k8s-reuse-playbooks/releases/tag/v1.0.1) adds
+`thesis-revision-20261108.zip`. It holds the revision tables cited in the thesis
+(Appendix B and Appendix C.7) and `audit_measurements.py`, which recomputes them offline.
+Code, evidence and the Docker image are unchanged from v1.0.0.
+
+After the source setup above:
+
+```bash
+./reproduce.sh restore
+curl -fLO https://github.com/Bdysj/SE-k8s-reuse-playbooks/releases/download/v1.0.1/thesis-revision-20261108.zip
+unzip thesis-revision-20261108.zip
+python3 results/thesis-revision-20261108/audit_measurements.py
+```
+
+The script checks the SHA-256 identity of its 701 inputs. It rewrites the M1–M6 row files,
+`measurement-audit.json` and `input-identities.json`; the rewritten files match those in the zip.
+
 ## Run a new live repair
 
 Use ARM64 Docker with AMD64 emulation, at least 7 GiB RAM and 20 GiB free disk space.
